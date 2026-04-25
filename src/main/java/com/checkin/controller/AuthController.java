@@ -74,7 +74,7 @@ public class AuthController {
     }
 
     @ApiOperation("更新用户信息")
-    @PostMapping("/user/update")
+    @PostMapping("/user/info-update")
     public Result<Void> updateUserInfo(@RequestBody User user) {
         Long userId = UserContext.getUserId();
         log.info("更新用户信息: userId={}", userId);
@@ -107,6 +107,6 @@ public class AuthController {
         user.setPassword(passwordEncoder.encode(dto.getNewPassword()));
         userMapper.updateById(user);
 
-        return Result.success("密码修改成功");
+        return Result.successMessage("密码修改成功");
     }
 }

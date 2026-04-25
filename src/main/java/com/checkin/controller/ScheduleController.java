@@ -52,6 +52,6 @@ public class ScheduleController {
     public Result<Void> addSchedule(@Validated @RequestBody ScheduleDTO scheduleDTO) {
         log.info("添加排班: userId={}, targetUserId={}", UserContext.getUserId(), scheduleDTO.getUserId());
         scheduleService.addSchedule(scheduleDTO);
-        return Result.success("添加成功");
+        return Result.successMessage("添加成功");
     }
 }

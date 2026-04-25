@@ -1,6 +1,5 @@
 package com.checkin.service.impl;
 
-import cn.hutool.core.date.LocalDateTimeUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -24,11 +23,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -120,7 +120,7 @@ public class CheckinServiceImpl extends ServiceImpl<CheckinRecordMapper, Checkin
             record = new CheckinRecord();
             record.setUserId(userId);
             record.setCheckinDate(today);
-            record.setIsWeekend(isWeekend(today));
+            record.setIsWeekend(isWeekend(today) ? 1 : 0);
         }
 
         CheckinResultVO result = new CheckinResultVO();
@@ -180,7 +180,9 @@ public class CheckinServiceImpl extends ServiceImpl<CheckinRecordMapper, Checkin
             }
 
             Duration duration = Duration.between(record.getCheckinTime(), now);
-            record.setWorkDuration(BigDecimal.valueOf(duration.toHours() + duration.toMinutesPart() / 60.0));
+            long totalMinutes = duration.toMinutes();
+            double hours = totalMinutes / 60.0;
+            record.setWorkDuration(BigDecimal.valueOf(hours).setScale(2, RoundingMode.HALF_UP));
 
             String status = record.getCheckoutStatus();
             result.setStatus(status);
@@ -223,7 +225,7 @@ public class CheckinServiceImpl extends ServiceImpl<CheckinRecordMapper, Checkin
                                     .eq(User::getDeptId, currentUser.getDeptId())
                                     .eq(User::getDeleted, 0)
                     );
-                    List<Long> userIds = deptUsers.stream().map(User::getId).toList();
+                    List<Long> userIds = deptUsers.stream().map(User::getId).collect(Collectors.toList());
                     if (!userIds.isEmpty()) {
                         wrapper.in(CheckinRecord::getUserId, userIds);
                     }

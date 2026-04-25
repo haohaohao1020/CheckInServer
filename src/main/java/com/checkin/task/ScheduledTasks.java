@@ -66,7 +66,7 @@ public class ScheduledTasks {
                     record.setCheckinDate(yesterday);
                     record.setCheckinStatus(Constants.CHECKIN_STATUS_ABSENT);
                     record.setCheckoutStatus(Constants.CHECKIN_STATUS_ABSENT);
-                    record.setIsWeekend(isWeekend(yesterday));
+                    record.setIsWeekend(isWeekend(yesterday) ? 1 : 0);
                     checkinRecordMapper.insert(record);
                 }
             }

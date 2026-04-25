@@ -33,6 +33,10 @@ public class Result<T> implements Serializable {
         return new Result<>(200, message, data);
     }
 
+    public static Result<Void> successMessage(String message) {
+        return new Result<>(200, message, null);
+    }
+
     public static <T> Result<T> error() {
         return new Result<>(500, "操作失败", null);
     }

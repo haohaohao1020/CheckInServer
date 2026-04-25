@@ -53,7 +53,7 @@ public class RecheckController {
     public Result<Void> applyRecheck(@Validated @RequestBody RecheckDTO recheckDTO) {
         log.info("申请补卡: userId={}", UserContext.getUserId());
         recheckService.applyRecheck(recheckDTO);
-        return Result.success("申请成功");
+        return Result.successMessage("申请成功");
     }
 
     @ApiOperation("审批补卡")
@@ -61,6 +61,6 @@ public class RecheckController {
     public Result<Void> approveRecheck(@Validated @RequestBody ApproveDTO approveDTO) {
         log.info("审批补卡: userId={}, applyId={}", UserContext.getUserId(), approveDTO.getId());
         recheckService.approveRecheck(approveDTO);
-        return Result.success("审批成功");
+        return Result.successMessage("审批成功");
     }
 }

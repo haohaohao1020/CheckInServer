@@ -54,7 +54,7 @@ public class LeaveController {
     public Result<Void> applyLeave(@Validated @RequestBody LeaveDTO leaveDTO) {
         log.info("申请请假: userId={}", UserContext.getUserId());
         leaveService.applyLeave(leaveDTO);
-        return Result.success("申请成功");
+        return Result.successMessage("申请成功");
     }
 
     @ApiOperation("审批请假")
@@ -62,6 +62,6 @@ public class LeaveController {
     public Result<Void> approveLeave(@Validated @RequestBody ApproveDTO approveDTO) {
         log.info("审批请假: userId={}, applyId={}", UserContext.getUserId(), approveDTO.getId());
         leaveService.approveLeave(approveDTO);
-        return Result.success("审批成功");
+        return Result.successMessage("审批成功");
     }
 }

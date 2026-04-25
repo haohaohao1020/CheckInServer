@@ -53,7 +53,7 @@ public class OvertimeController {
     public Result<Void> applyOvertime(@Validated @RequestBody OvertimeDTO overtimeDTO) {
         log.info("申请加班: userId={}", UserContext.getUserId());
         overtimeService.applyOvertime(overtimeDTO);
-        return Result.success("申请成功");
+        return Result.successMessage("申请成功");
     }
 
     @ApiOperation("审批加班")
@@ -61,6 +61,6 @@ public class OvertimeController {
     public Result<Void> approveOvertime(@Validated @RequestBody ApproveDTO approveDTO) {
         log.info("审批加班: userId={}, applyId={}", UserContext.getUserId(), approveDTO.getId());
         overtimeService.approveOvertime(approveDTO);
-        return Result.success("审批成功");
+        return Result.successMessage("审批成功");
     }
 }

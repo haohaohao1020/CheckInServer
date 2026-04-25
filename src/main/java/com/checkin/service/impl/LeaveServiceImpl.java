@@ -25,6 +25,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -59,7 +60,7 @@ public class LeaveServiceImpl extends ServiceImpl<LeaveApplyMapper, LeaveApply> 
                                     .eq(User::getDeptId, currentUser.getDeptId())
                                     .eq(User::getDeleted, 0)
                     );
-                    List<Long> userIds = deptUsers.stream().map(User::getId).toList();
+                    List<Long> userIds = deptUsers.stream().map(User::getId).collect(Collectors.toList());
                     if (!userIds.isEmpty()) {
                         wrapper.in(LeaveApply::getUserId, userIds);
                     }

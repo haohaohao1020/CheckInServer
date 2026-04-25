@@ -93,7 +93,7 @@ public class UserController {
 
         userMapper.insert(user);
 
-        return Result.success("创建成功");
+        return Result.successMessage("创建成功");
     }
 
     @ApiOperation("更新用户")
@@ -110,7 +110,7 @@ public class UserController {
 
         userMapper.updateById(user);
 
-        return Result.success("更新成功");
+        return Result.successMessage("更新成功");
     }
 
     @ApiOperation("重置密码")
@@ -128,6 +128,6 @@ public class UserController {
 
         userMapper.updateById(user);
 
-        return Result.success("密码已重置为: " + Constants.DEFAULT_PASSWORD);
+        return Result.successMessage("密码已重置为: " + Constants.DEFAULT_PASSWORD);
     }
 }

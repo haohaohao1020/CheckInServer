@@ -25,6 +25,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -59,7 +60,7 @@ public class OvertimeServiceImpl extends ServiceImpl<OvertimeApplyMapper, Overti
                                     .eq(User::getDeptId, currentUser.getDeptId())
                                     .eq(User::getDeleted, 0)
                     );
-                    List<Long> userIds = deptUsers.stream().map(User::getId).toList();
+                    List<Long> userIds = deptUsers.stream().map(User::getId).collect(Collectors.toList());
                     if (!userIds.isEmpty()) {
                         wrapper.in(OvertimeApply::getUserId, userIds);
                     }
