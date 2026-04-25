@@ -74,7 +74,7 @@ public class AuthController {
     }
 
     @ApiOperation("更新用户信息")
-    @PostMapping("/user/info-update")
+    @PostMapping("/user/update")
     public Result<Void> updateUserInfo(@RequestBody User user) {
         Long userId = UserContext.getUserId();
         log.info("更新用户信息: userId={}", userId);

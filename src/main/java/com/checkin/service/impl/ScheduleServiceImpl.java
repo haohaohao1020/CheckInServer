@@ -77,7 +77,10 @@ public class ScheduleServiceImpl extends ServiceImpl<UserScheduleMapper, UserSch
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void addSchedule(ScheduleDTO scheduleDTO) {
-        log.info("添加排班: userId={}, shiftId={}", scheduleDTO.getUserId(), scheduleDTO.getShiftId());
+        Long currentUserId = UserContext.getUserId();
+        String currentRole = UserContext.getRole();
+        
+        log.info("添加排班: operatorId={}, userId={}, shiftId={}", currentUserId, scheduleDTO.getUserId(), scheduleDTO.getShiftId());
 
         if (scheduleDTO.getEndDate().isBefore(scheduleDTO.getStartDate())) {
             throw new BusinessException("结束日期不能早于开始日期");
@@ -87,9 +90,24 @@ public class ScheduleServiceImpl extends ServiceImpl<UserScheduleMapper, UserSch
             throw new BusinessException("结束日期不能早于今天");
         }
 
-        User user = userMapper.selectById(scheduleDTO.getUserId());
-        if (user == null || user.getDeleted() == 1) {
+        User targetUser = userMapper.selectById(scheduleDTO.getUserId());
+        if (targetUser == null || targetUser.getDeleted() == 1) {
             throw new BusinessException("用户不存在");
+        }
+
+        boolean canSchedule = false;
+        if (Constants.ROLE_ADMIN.equals(currentRole)) {
+            canSchedule = true;
+        } else if (Constants.ROLE_MANAGER.equals(currentRole)) {
+            User currentUser = userMapper.selectById(currentUserId);
+            if (currentUser != null && currentUser.getDeptId() != null 
+                    && currentUser.getDeptId().equals(targetUser.getDeptId())) {
+                canSchedule = true;
+            }
+        }
+
+        if (!canSchedule) {
+            throw new BusinessException("无权为该用户排班");
         }
 
         ShiftConfig shift = shiftConfigMapper.selectById(scheduleDTO.getShiftId());

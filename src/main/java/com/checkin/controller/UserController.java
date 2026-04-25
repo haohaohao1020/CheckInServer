@@ -96,8 +96,8 @@ public class UserController {
         return Result.successMessage("创建成功");
     }
 
-    @ApiOperation("更新用户")
-    @PostMapping("/update")
+    @ApiOperation("管理员更新用户")
+    @PostMapping("/admin-update")
     public Result<Void> updateUser(@RequestBody User user) {
         log.info("更新用户: userId={}, targetUserId={}", UserContext.getUserId(), user.getId());
 

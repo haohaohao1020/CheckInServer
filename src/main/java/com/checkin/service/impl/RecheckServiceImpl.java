@@ -155,7 +155,22 @@ public class RecheckServiceImpl extends ServiceImpl<RecheckApplyMapper, RecheckA
             throw new BusinessException("该申请已处理");
         }
 
-        if (!Constants.ROLE_ADMIN.equals(userRole) && !userId.equals(apply.getCurrentApproverId())) {
+        boolean canApprove = false;
+        if (Constants.ROLE_ADMIN.equals(userRole)) {
+            canApprove = true;
+        } else if (Constants.ROLE_MANAGER.equals(userRole)) {
+            User currentUser = userMapper.selectById(userId);
+            User applicant = userMapper.selectById(apply.getUserId());
+            if (currentUser != null && applicant != null 
+                    && currentUser.getDeptId() != null 
+                    && currentUser.getDeptId().equals(applicant.getDeptId())) {
+                canApprove = true;
+            }
+        } else if (userId.equals(apply.getCurrentApproverId())) {
+            canApprove = true;
+        }
+
+        if (!canApprove) {
             throw new BusinessException("无权审批该申请");
         }
 
