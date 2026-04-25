@@ -1,0 +1,101 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/checkin?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 30000
+      pool-name: CheckinHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+    timeout: 10000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.checkin.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT配置
+jwt:
+  secret: CheckInSecretKey2024VeryLongSecretKeyForJWT
+  expiration: 86400000
+  header: Authorization
+  prefix: Bearer
+
+# 百度地图API配置
+baidu:
+  map:
+    ak: your_baidu_map_ak_here
+    allowed-distance: 500
+
+# 打卡配置
+checkin:
+  # 默认上班时间
+  default-checkin-time: 08:30
+  # 默认下班时间
+  default-checkout-time: 18:00
+  # 迟到判定时间（分钟）
+  late-minutes: 30
+  # 早退判定时间（分钟）
+  early-minutes: 60
+  # 打卡有效时间范围（分钟）
+  valid-minutes: 120
+
+# 日志配置
+logging:
+  level:
+    com.checkin: debug
+    org.springframework: info
+    com.baomidou.mybatisplus: info
+  pattern:
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+  file:
+    name: logs/checkin-server.log
+    max-size: 100MB
+    max-history: 30
+
+# Knife4j配置
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
